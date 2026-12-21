@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // The project pointer and artifact table are created in separate ordered
+        // migrations to break their creation cycle. Add the FK once both exist.
+        S::rawIndex('ALTER TABLE projects ADD CONSTRAINT projects_current_brief_version_fk FOREIGN KEY (current_brief_version_id) REFERENCES creative_briefs(id) ON DELETE SET NULL');
+
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
             $table->string('token');
@@ -89,6 +93,7 @@ return new class extends Migration
 
     public function down(): void
     {
+        S::rawIndex('ALTER TABLE projects DROP CONSTRAINT IF EXISTS projects_current_brief_version_fk');
         Schema::dropIfExists('personal_access_tokens');
         Schema::dropIfExists('failed_jobs');
         Schema::dropIfExists('job_batches');

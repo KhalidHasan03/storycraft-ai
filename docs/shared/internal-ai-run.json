@@ -1,6 +1,6 @@
 {
   "hmac_headers": {
-    "X-Service-Id": "laravel-api",
+    "X-Service-Id": "laravel-backend",
     "X-Timestamp": "1766311200",
     "X-Nonce": "nonce-7f4f7d4c-0001",
     "X-Signature": "hex-encoded-hmac-sha256-signature"
@@ -10,7 +10,7 @@
     "method": "POST",
     "path": "/internal/v1/runs",
     "headers": {
-      "X-Service-Id": "laravel-api",
+      "X-Service-Id": "laravel-backend",
       "X-Timestamp": "1766311200",
       "X-Nonce": "nonce-7f4f7d4c-0001",
       "X-Signature": "hex-encoded-hmac-sha256-signature",
@@ -24,7 +24,7 @@
       "locale": "bn",
       "prompt_version": "brief.bn.v1",
       "model_profile": {
-        "provider": "unconfigured",
+        "provider": "unverified",
         "model": "unconfigured",
         "temperature": 0.7
       },
