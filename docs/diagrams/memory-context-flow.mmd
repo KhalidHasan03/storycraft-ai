@@ -1,0 +1,28 @@
+%% StoryCraft AI - Memory and Context Flow
+flowchart LR
+    U[User Message / Instruction] --> M1[(M1 Messages Log\nimmutable)]
+    M1 --> T{Token threshold?}
+    T -->|yes| M3[(M3 Rolling Summary\nversioned)]
+    T -->|no| W[Working Set]
+
+    P[(M4 Project Canon\napproved artifacts)] --> CF[(Canon Facts)]
+    P --> R[Lexical Retrieval\nFTS/pg_trgm]
+    M3 --> R
+    M1 --> W
+
+    CF --> CB[Context Builder]
+    P --> CB
+    R --> CB
+    M3 --> CB
+    W --> CB
+
+    CB -->|token budget\nschema+canon prioritized| AG[LangGraph Agent Stage]
+    AG --> OUT[Draft Artifact Version]
+    OUT --> REV[Quality/Consistency Check]
+    REV -->|issues| UI[User Review/Edit/Regenerate]
+    REV -->|ok| UI
+    UI -->|approve| PROMOTE[Promote to Canon]
+    PROMOTE --> P
+    PROMOTE --> CF
+    PROMOTE --> STALE[Mark downstream artifacts stale]
+    UI -->|revise| U

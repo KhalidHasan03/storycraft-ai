@@ -1,0 +1,178 @@
+%% StoryCraft AI - Database ERD (logical)
+erDiagram
+    USERS ||--o{ WORKSPACE_USERS : "member"
+    WORKSPACES ||--o{ WORKSPACE_USERS : "has"
+    WORKSPACES ||--o{ PROJECTS : "owns"
+    USERS ||--o{ PROJECTS : "creates"
+
+    PROJECTS ||--o{ CONVERSATIONS : "has"
+    CONVERSATIONS ||--o{ MESSAGES : "contains"
+    CONVERSATIONS ||--o{ CONVERSATION_SUMMARIES : "summarized_by"
+    PROJECTS ||--o{ CANON_FACTS : "has_canon"
+
+    PROJECTS ||--o{ CREATIVE_BRIEFS : "versions"
+    PROJECTS ||--o{ STORY_VERSIONS : "versions"
+    PROJECTS ||--o{ SCRIPT_VERSIONS : "versions"
+    PROJECTS ||--o{ CHARACTERS : "has"
+    CHARACTERS ||--o{ CHARACTER_VERSIONS : "versions"
+
+    PROJECTS ||--o{ STORYBOARDS : "has"
+    SCRIPT_VERSIONS ||--o{ STORYBOARDS : "source"
+    STORYBOARDS ||--o{ SCENES : "contains"
+    SCENES ||--o{ SHOTS : "contains"
+
+    PROJECTS ||--o{ GENERATED_PROMPTS : "has"
+    SCENES ||--o{ GENERATED_PROMPTS : "scene_prompts"
+    CHARACTERS ||--o{ GENERATED_PROMPTS : "character_prompts"
+    PROJECTS ||--o{ PRODUCTION_DOCUMENTS : "has"
+
+    PROJECTS ||--o{ AGENT_RUNS : "runs"
+    CONVERSATIONS ||--o{ AGENT_RUNS : "context"
+    AGENT_RUNS ||--o{ WORKFLOW_CHECKPOINTS : "checkpoints"
+
+    WORKSPACES ||--o{ AI_PROVIDER_CONFIGS : "configures"
+    PROJECTS ||--o{ USAGE_RECORDS : "usage"
+    AGENT_RUNS ||--o{ USAGE_RECORDS : "measured"
+    PROJECTS ||--o{ EXPORT_JOBS : "exports"
+    WORKSPACES ||--o{ AUDIT_LOGS : "audited"
+    USERS ||--o{ AUDIT_LOGS : "actor"
+
+    USERS {
+      uuid id PK
+      citext email UK
+      varchar name
+      text password_hash
+      varchar locale
+    }
+    WORKSPACES {
+      uuid id PK
+      uuid owner_id FK
+      varchar name
+      varchar slug UK
+    }
+    WORKSPACE_USERS {
+      uuid workspace_id PK,FK
+      uuid user_id PK,FK
+      enum role
+    }
+    PROJECTS {
+      uuid id PK
+      uuid workspace_id FK
+      varchar title
+      enum language_mode
+      enum status
+    }
+    CONVERSATIONS {
+      uuid id PK
+      uuid workspace_id FK
+      uuid project_id FK
+      varchar title
+    }
+    MESSAGES {
+      uuid id PK
+      uuid conversation_id FK
+      enum role
+      text content_md
+      jsonb content_json
+    }
+    CONVERSATION_SUMMARIES {
+      uuid id PK
+      uuid conversation_id FK
+      int version UK
+      text summary_text
+    }
+    CANON_FACTS {
+      uuid id PK
+      uuid project_id FK
+      varchar fact_type
+      varchar fact_key
+      jsonb fact_value_json
+      enum status
+    }
+    CREATIVE_BRIEFS {
+      uuid id PK
+      uuid project_id FK
+      int version UK
+      enum status
+      jsonb content_json
+    }
+    STORY_VERSIONS {
+      uuid id PK
+      uuid project_id FK
+      int version UK
+      enum status
+      jsonb content_json
+    }
+    SCRIPT_VERSIONS {
+      uuid id PK
+      uuid project_id FK
+      int version UK
+      enum status
+      jsonb content_json
+    }
+    CHARACTERS {
+      uuid id PK
+      uuid project_id FK
+      varchar slug UK
+      varchar display_name
+    }
+    CHARACTER_VERSIONS {
+      uuid id PK
+      uuid character_id FK
+      int version UK
+      enum status
+      jsonb profile_json
+    }
+    STORYBOARDS {
+      uuid id PK
+      uuid project_id FK
+      uuid script_version_id FK
+      int version UK
+      enum status
+    }
+    SCENES {
+      uuid id PK
+      uuid storyboard_id FK
+      int scene_no UK
+      jsonb content_json
+    }
+    SHOTS {
+      uuid id PK
+      uuid scene_id FK
+      int shot_no UK
+      jsonb content_json
+    }
+    GENERATED_PROMPTS {
+      uuid id PK
+      uuid project_id FK
+      enum target
+      text prompt_text
+      jsonb meta_json
+    }
+    AGENT_RUNS {
+      uuid id PK
+      uuid project_id FK
+      varchar stage
+      enum status
+      varchar idempotency_key UK
+    }
+    WORKFLOW_CHECKPOINTS {
+      uuid id PK
+      uuid run_id FK
+      varchar node_name
+      jsonb state_json
+    }
+    EXPORT_JOBS {
+      uuid id PK
+      uuid project_id FK
+      enum format
+      enum status
+      varchar idempotency_key UK
+    }
+    AUDIT_LOGS {
+      uuid id PK
+      uuid workspace_id FK
+      uuid actor_user_id FK
+      varchar action
+      jsonb meta_json
+    }

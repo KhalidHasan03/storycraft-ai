@@ -1,0 +1,46 @@
+%% StoryCraft AI - Agent Workflow / State Machine
+flowchart TD
+    S([User Request / Stage Generate]) --> Q[Create Agent Run\nstatus=queued idempotency]
+    Q --> C[ContextBuilder\nCanon + Summary + Retrieval + Recent]
+    C --> R{Stage Router}
+
+    R --> IA[Idea Analyzer Agent]
+    R --> CD[Creative Director Agent]
+    R --> SW[Story Writer Agent]
+    R --> CH[Character Designer Agent]
+    R --> SC[Script Writer Agent]
+    R --> SB[Storyboard Agent]
+    R --> PE[Prompt Engineer Agent]
+    R --> CS[Content Strategist Agent]
+    R --> QR[Quality Reviewer Agent]
+
+    IA --> V[Schema Validator]
+    CD --> V
+    SW --> V
+    CH --> V
+    SC --> V
+    SB --> V
+    PE --> V
+    CS --> V
+    QR --> V
+
+    V -->|valid| D[Persist Draft Version\nstatus=draft]
+    V -->|invalid| RP{Repair retries < 2?}
+    RP -->|yes| RR[Repair Prompt + Retry]
+    RR --> V
+    RP -->|no| F[Mark Run Failed\nrecoverable/error]
+
+    D --> H{Human Approval Required?}
+    H -->|no / report only| DONE[Run Completed]
+    H -->|yes| AP[Awaiting Approval]
+    AP -->|approve| CAN[Promote Canon\nmark downstream stale]
+    AP -->|request changes| C
+    CAN --> DONE
+
+    %% Parallel opportunities
+    CD -. post-brief .-> SW
+    CD -. post-brief .-> CH
+    SW -. feeds .-> SC
+    CH -. feeds .-> SC
+    SC -. feeds .-> SB
+    SB -. feeds .-> PE

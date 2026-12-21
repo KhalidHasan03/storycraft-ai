@@ -1,0 +1,37 @@
+%% StoryCraft AI - Deployment (MVP single node)
+flowchart TB
+    subgraph Public[Public Internet]
+        Browser[User Browser]
+    end
+
+    subgraph Host[Single Host / Docker Compose]
+        Nginx[Nginx :80/:443\nTLS + SSE proxy config]
+        FE[Next.js frontend]
+        BE[Laravel API]
+        Q[Laravel Queue Worker]
+        AI[FastAPI AI Service]
+        PG[(PostgreSQL volume)]
+        REDIS[(Redis)]
+        MINIO[(MinIO volume)]
+        OLLAMA[(Ollama volume\noptional profile)]
+    end
+
+    Browser -->|HTTPS| Nginx
+    Nginx --> FE
+    Nginx -->|/api/v1 + SSE| BE
+    BE --> PG
+    BE --> REDIS
+    BE --> MINIO
+    Q --> REDIS
+    Q --> PG
+    Q -->|internal HMAC| AI
+    BE -->|internal HMAC| AI
+    AI --> OLLAMA
+    AI --> PG
+
+    classDef pub fill:#1f2937,stroke:#7c3aed,color:#f5f5f7;
+    classDef svc fill:#181820,stroke:#db2777,color:#f5f5f7;
+    classDef store fill:#14141b,stroke:#2a2a35,color:#f5f5f7;
+    class Browser pub;
+    class Nginx,FE,BE,Q,AI svc;
+    class PG,REDIS,MINIO,OLLAMA store;

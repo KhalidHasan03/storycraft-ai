@@ -1,0 +1,41 @@
+%% StoryCraft AI - System Architecture
+flowchart LR
+    subgraph Client[Client]
+        U[User Browser]
+    end
+
+    subgraph Edge[Edge/Public]
+        N[Nginx Reverse Proxy]
+    end
+
+    subgraph App[Application Layer]
+        FE[Next.js Frontend\nPremium Dark SaaS UI]
+        API[Laravel API\nAuth/CRUD/Policies/Jobs/Exports]
+        AI[FastAPI AI Service\nLangGraph + Pydantic]
+    end
+
+    subgraph Data[Data Layer - Private Network]
+        PG[(PostgreSQL\nCanonical Data)]
+        RD[(Redis\nQueue/Cache/Rate Limit)]
+        MIN[(MinIO\nExports/Files)]
+        OL[Ollama\nLocal LLM Runtime]
+    end
+
+    U -->|HTTPS| N
+    N --> FE
+    N --> API
+    FE -->|/api/v1 REST + SSE| API
+    API --> PG
+    API --> RD
+    API --> MIN
+    API -->|Internal /internal/v1\nHMAC + TLS/private net| AI
+    AI --> OL
+    AI -->|run/checkpoint metadata| PG
+    API -->|SSE events / polling| U
+
+    classDef pub fill:#1f2937,stroke:#7c3aed,color:#f5f5f7;
+    classDef app fill:#181820,stroke:#db2777,color:#f5f5f7;
+    classDef data fill:#14141b,stroke:#2a2a35,color:#f5f5f7;
+    class U,N pub;
+    class FE,API,AI app;
+    class PG,RD,MIN,OL data;
