@@ -1,0 +1,27 @@
+{
+  "provider_config_example": {
+    "id": "99999999-9999-4999-8999-999999999999",
+    "workspace_id": "22222222-2222-4222-8222-222222222222",
+    "provider": "unconfigured",
+    "display_name": "Unconfigured Provider",
+    "is_enabled": false,
+    "is_default": false,
+    "config_json": {
+      "base_url": "",
+      "model_profile": {
+        "provider": "unconfigured",
+        "model": "unconfigured"
+      },
+      "notes": "No model selected. Configure a provider before enabling generation."
+    },
+    "secret_last4": null,
+    "license_status": "unverified",
+    "created_at": "2026-12-21T10:00:00Z",
+    "updated_at": "2026-12-21T10:00:00Z"
+  },
+  "constraints": {
+    "license_status": "unverified",
+    "model_tags": [],
+    "license_claims": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "validation_failed": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "validation_failed",
+        "message": "Validation failed",
+        "details": [
+          {
+            "field": "name",
+            "messages": [
+              "The name field is required."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "unauthenticated": {
+    "status": 401,
+    "body": {
+      "error": {
+        "code": "unauthenticated",
+        "message": "Authentication required",
+        "details": []
+      }
+    }
+  },
+  "forbidden": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "forbidden",
+        "message": "Access denied",
+        "details": []
+      }
+    }
+  },
+  "not_found": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "not_found",
+        "message": "Resource not found",
+        "details": []
+      }
+    }
+  },
+  "conflict": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "conflict",
+        "message": "Idempotency key already used for a different run",
+        "details": []
+      }
+    }
+  },
+  "rate_limited": {
+    "status": 429,
+    "body": {
+      "error": {
+        "code": "rate_limited",
+        "message": "Too many requests",
+        "details": []
+      }
+    }
+  },
+  "provider_unavailable": {
+    "status": 503,
+    "body": {
+      "error": {
+        "code": "provider_unavailable",
+        "message": "Provider connectivity is not verified in this phase.",
+        "details": [
+          {
+            "provider": "unconfigured",
+            "license_status": "unverified"
+          }
+        ]
+      }
+    }
+  },
+  "internal_error": {
+    "status": 500,
+    "body": {
+      "error": {
+        "code": "internal_error",
+        "message": "Unexpected error",
+        "details": []
+      }
+    }
+  }
+}

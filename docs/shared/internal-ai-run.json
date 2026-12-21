@@ -1,0 +1,65 @@
+{
+  "hmac_headers": {
+    "X-Service-Id": "laravel-api",
+    "X-Timestamp": "1766311200",
+    "X-Nonce": "nonce-7f4f7d4c-0001",
+    "X-Signature": "hex-encoded-hmac-sha256-signature"
+  },
+  "signature_canonical_string": "METHOD\\nPATH\\nX-Timestamp\\nX-Nonce\\nSHA256_HEX(body)",
+  "request": {
+    "method": "POST",
+    "path": "/internal/v1/runs",
+    "headers": {
+      "X-Service-Id": "laravel-api",
+      "X-Timestamp": "1766311200",
+      "X-Nonce": "nonce-7f4f7d4c-0001",
+      "X-Signature": "hex-encoded-hmac-sha256-signature",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "run_id": "66666666-6666-4666-8666-666666666666",
+      "workspace_id": "22222222-2222-4222-8222-222222222222",
+      "project_id": "33333333-3333-4333-8333-333333333333",
+      "stage": "brief",
+      "locale": "bn",
+      "prompt_version": "brief.bn.v1",
+      "model_profile": {
+        "provider": "unconfigured",
+        "model": "unconfigured",
+        "temperature": 0.7
+      },
+      "canon": {
+        "facts": [],
+        "summary": null
+      },
+      "inputs": {
+        "brief": null,
+        "story": null,
+        "characters": [],
+        "instruction": "Create a short-form brief from the provided idea."
+      },
+      "callback_url": null,
+      "idempotency_key": "gen-brief-0001"
+    }
+  },
+  "response": {
+    "status": 202,
+    "body": {
+      "data": {
+        "run": {
+          "run_id": "66666666-6666-4666-8666-666666666666",
+          "workspace_id": "22222222-2222-4222-8222-222222222222",
+          "project_id": "33333333-3333-4333-8333-333333333333",
+          "stage": "brief",
+          "status": "queued",
+          "idempotency_key": "gen-brief-0001",
+          "locale": "bn",
+          "prompt_version": "brief.bn.v1"
+        }
+      },
+      "meta": {
+        "idempotent_replay": false
+      }
+    }
+  }
+}

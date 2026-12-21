@@ -1,0 +1,148 @@
+{
+  "generate_brief": {
+    "request": {
+      "method": "POST",
+      "path": "/api/v1/projects/33333333-3333-4333-8333-333333333333/generate/brief",
+      "headers": {
+        "Idempotency-Key": "gen-brief-0001"
+      },
+      "body": {
+        "conversation_id": "44444444-4444-4444-8444-444444444444",
+        "input": {
+          "idea_text": "???? ??? ???? ?????? ??? ????? ??? ???????? ???? ?????",
+          "instruction": "Keep it suitable for a short social video.",
+          "target_platform": "youtube_shorts"
+        },
+        "source_artifact_ids": {},
+        "options": {
+          "locale": "bn",
+          "tone": "warm"
+        }
+      }
+    },
+    "response": {
+      "status": 202,
+      "body": {
+        "data": {
+          "job": {
+            "id": "66666666-6666-4666-8666-666666666666",
+            "status": "queued",
+            "stage": "brief",
+            "project_id": "33333333-3333-4333-8333-333333333333",
+            "progress": 0,
+            "artifact_ref": null,
+            "error": null,
+            "updated_at": "2026-12-21T10:00:00Z"
+          },
+          "run": {
+            "id": "66666666-6666-4666-8666-666666666666",
+            "status": "queued"
+          }
+        }
+      }
+    }
+  },
+  "duplicate_idempotent_replay": {
+    "request": {
+      "method": "POST",
+      "path": "/api/v1/projects/33333333-3333-4333-8333-333333333333/generate/brief",
+      "headers": {
+        "Idempotency-Key": "gen-brief-0001"
+      },
+      "body": {
+        "conversation_id": "44444444-4444-4444-8444-444444444444",
+        "input": {
+          "idea_text": "???? ??? ???? ?????? ??? ????? ??? ???????? ???? ?????",
+          "instruction": "Keep it suitable for a short social video.",
+          "target_platform": "youtube_shorts"
+        },
+        "source_artifact_ids": {},
+        "options": {
+          "locale": "bn",
+          "tone": "warm"
+        }
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "job": {
+            "id": "66666666-6666-4666-8666-666666666666",
+            "status": "queued",
+            "stage": "brief",
+            "project_id": "33333333-3333-4333-8333-333333333333",
+            "progress": 0,
+            "artifact_ref": null,
+            "error": null,
+            "updated_at": "2026-12-21T10:00:00Z"
+          },
+          "run": {
+            "id": "66666666-6666-4666-8666-666666666666",
+            "status": "queued"
+          }
+        }
+      }
+    }
+  },
+  "missing_idempotency_key_error": {
+    "request": {
+      "method": "POST",
+      "path": "/api/v1/projects/33333333-3333-4333-8333-333333333333/generate/brief",
+      "body": {
+        "input": {
+          "idea_text": "???? ??? ???? ?????? ??? ????? ??? ???????? ???? ?????"
+        }
+      }
+    },
+    "response": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "validation_failed",
+          "message": "Validation failed",
+          "details": [
+            {
+              "field": "Idempotency-Key",
+              "messages": [
+                "A valid idempotency key is required."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "job_polling": {
+    "request": {
+      "method": "GET",
+      "path": "/api/v1/jobs/66666666-6666-4666-8666-666666666666"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "id": "66666666-6666-4666-8666-666666666666",
+          "status": "running",
+          "stage": "brief",
+          "project_id": "33333333-3333-4333-8333-333333333333",
+          "progress": 50,
+          "artifact_ref": null,
+          "error": null,
+          "updated_at": "2026-12-21T10:05:00Z"
+        }
+      }
+    }
+  },
+  "job_events_sse_sample_lines": [
+    "event: job.queued",
+    "data: {\"id\":\"66666666-6666-4666-8666-666666666666\",\"status\":\"queued\",\"stage\":\"brief\",\"project_id\":\"33333333-3333-4333-8333-333333333333\",\"progress\":0,\"artifact_ref\":null,\"error\":null,\"updated_at\":\"2026-12-21T10:00:00Z\"}",
+    "",
+    "event: job.running",
+    "data: {\"id\":\"66666666-6666-4666-8666-666666666666\",\"status\":\"running\",\"stage\":\"brief\",\"project_id\":\"33333333-3333-4333-8333-333333333333\",\"progress\":50,\"artifact_ref\":null,\"error\":null,\"updated_at\":\"2026-12-21T10:00:10Z\"}",
+    "",
+    "event: job.completed",
+    "data: {\"id\":\"66666666-6666-4666-8666-666666666666\",\"status\":\"completed\",\"stage\":\"brief\",\"project_id\":\"33333333-3333-4333-8333-333333333333\",\"progress\":100,\"artifact_ref\":{\"type\":\"brief\",\"id\":\"77777777-7777-4777-8777-777777777777\"},\"error\":null,\"updated_at\":\"2026-12-21T10:00:30Z\"}",
+    ""
+  ]
+}

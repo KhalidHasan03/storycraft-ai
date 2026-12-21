@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "file": "auth.json",
+      "purpose": "Register/login/me request and response examples plus CSRF error envelope."
+    },
+    {
+      "file": "workspaces.json",
+      "purpose": "Workspace list/create, project create/list, and viewer forbidden error examples."
+    },
+    {
+      "file": "generation.json",
+      "purpose": "Generation request/202 response, idempotent replay, missing Idempotency-Key error, job polling, and SSE sample lines."
+    },
+    {
+      "file": "artifacts.json",
+      "purpose": "Artifact create/update/approve examples including new draft version and forbidden approval error."
+    },
+    {
+      "file": "exports.json",
+      "purpose": "Export create/idempotent responses, signed download metadata, and missing Idempotency-Key error."
+    },
+    {
+      "file": "errors.json",
+      "purpose": "Generic error envelope examples for common API error codes."
+    },
+    {
+      "file": "internal-ai-run.json",
+      "purpose": "Internal AI service run request/response and required HMAC header names (stub/queued status only)."
+    },
+    {
+      "file": "model-registry.json",
+      "purpose": "Neutral provider config example showing license_status as unverified with no model tags or license claims."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "workspace_list": {
+    "request": {
+      "method": "GET",
+      "path": "/api/v1/workspaces?limit=20"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": "22222222-2222-4222-8222-222222222222",
+            "name": "Amina Rahman's workspace",
+            "slug": "amina-rahman-s-workspace",
+            "owner_id": "11111111-1111-4111-8111-111111111111",
+            "settings_json": {},
+            "created_at": "2026-12-21T10:00:00Z",
+            "updated_at": "2026-12-21T10:00:00Z"
+          }
+        ],
+        "meta": {
+          "next_cursor": null,
+          "prev_cursor": null,
+          "limit": 20
+        }
+      }
+    }
+  },
+  "workspace_create": {
+    "request": {
+      "method": "POST",
+      "path": "/api/v1/workspaces",
+      "body": {
+        "name": "Production Team",
+        "settings": {
+          "default_language_mode": "bn"
+        }
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "data": {
+          "id": "22222222-2222-4222-8222-222222222223",
+          "name": "Production Team",
+          "slug": "production-team",
+          "settings": {
+            "default_language_mode": "bn"
+          },
+          "role": "owner",
+          "created_at": "2026-12-21T10:00:00Z"
+        }
+      }
+    }
+  },
+  "project_create": {
+    "request": {
+      "method": "POST",
+      "path": "/api/v1/workspaces/22222222-2222-4222-8222-222222222222/projects",
+      "body": {
+        "title": "????? ??????? ????",
+        "type": "short",
+        "language_mode": "bn"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "data": {
+          "id": "33333333-3333-4333-8333-333333333333",
+          "workspace_id": "22222222-2222-4222-8222-222222222222",
+          "title": "????? ??????? ????",
+          "slug": "rmjan-speshal-shrt",
+          "type": "short",
+          "language_mode": "bn",
+          "status": "active",
+          "current_brief_version_id": null,
+          "created_at": "2026-12-21T10:00:00Z",
+          "updated_at": "2026-12-21T10:00:00Z"
+        }
+      }
+    }
+  },
+  "project_list": {
+    "request": {
+      "method": "GET",
+      "path": "/api/v1/workspaces/22222222-2222-4222-8222-222222222222/projects?status=active&limit=20"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": "33333333-3333-4333-8333-333333333333",
+            "workspace_id": "22222222-2222-4222-8222-222222222222",
+            "title": "????? ??????? ????",
+            "slug": "rmjan-speshal-shrt",
+            "type": "short",
+            "language_mode": "bn",
+            "status": "active",
+            "current_brief_version_id": null,
+            "created_by": "11111111-1111-4111-8111-111111111111",
+            "deleted_at": null,
+            "created_at": "2026-12-21T10:00:00Z",
+            "updated_at": "2026-12-21T10:00:00Z"
+          }
+        ],
+        "meta": {
+          "next_cursor": null,
+          "prev_cursor": null,
+          "limit": 20
+        }
+      }
+    }
+  },
+  "viewer_forbidden_error": {
+    "request": {
+      "method": "POST",
+      "path": "/api/v1/workspaces/22222222-2222-4222-8222-222222222222/projects",
+      "body": {
+        "title": "Blocked Project",
+        "type": "short",
+        "language_mode": "bn"
+      }
+    },
+    "response": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "forbidden",
+          "message": "Access denied",
+          "details": []
+        }
+      }
+    }
+  }
+}
