@@ -30,7 +30,7 @@ class ProjectController extends Controller
             $query->where('title', 'like', $term);
         }
 
-        return $this->paginated($query->cursorPaginate($this->limit($request)));
+        return $this->paginated($query->orderByDesc('updated_at')->orderByDesc('id')->cursorPaginate($this->limit($request)));
     }
 
     public function store(Request $request, string $workspaceId): JsonResponse

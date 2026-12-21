@@ -20,6 +20,9 @@ class CharacterController extends Controller
         $characters = Character::query()
             ->where('workspace_id', $project->workspace_id)
             ->where('project_id', $project->id)
+            ->with('currentVersion')
+            ->orderByDesc('updated_at')
+            ->orderByDesc('id')
             ->cursorPaginate($this->limit($request));
 
         return $this->paginated($characters);
@@ -254,6 +257,7 @@ class CharacterController extends Controller
             'slug' => $character->slug,
             'display_name' => $character->display_name,
             'current_version_id' => $character->current_version_id,
+            'current_version' => $character->currentVersion?->toArray(),
             'is_active' => $character->is_active,
             'created_at' => $character->created_at?->toISOString(),
             'updated_at' => $character->updated_at?->toISOString(),

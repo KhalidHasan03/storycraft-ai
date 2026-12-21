@@ -45,7 +45,7 @@ class ArtifactController extends Controller
             $query->where('status', $status);
         }
 
-        return $this->paginated($query->cursorPaginate($this->limit($request)));
+        return $this->paginated($query->orderByDesc('version')->orderByDesc('id')->cursorPaginate($this->limit($request)));
     }
 
     public function show(Request $request, string $resource, string $id): JsonResponse

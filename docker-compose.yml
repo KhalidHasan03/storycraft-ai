@@ -40,38 +40,6 @@
       - private
     restart: unless-stopped
 
-  minio:
-    image: minio/minio:RELEASE.2024-10-13T13-34-11Z
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-change_me_minio}
-    volumes:
-      - minio_data:/data
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-    networks:
-      - private
-    restart: unless-stopped
-
-  minio-init:
-    image: minio/mc:RELEASE.2024-10-08T09-37-26Z
-    depends_on:
-      minio:
-        condition: service_healthy
-    entrypoint: ["/bin/sh", "-c"]
-    command: ["mc alias set local http://minio:9000 '$${MINIO_ROOT_USER}' '$${MINIO_ROOT_PASSWORD}' && mc mb --ignore-existing local/$${MINIO_BUCKET}"]
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-change_me_minio}
-      MINIO_BUCKET: ${MINIO_BUCKET:-storycraft}
-    networks:
-      - private
-    restart: "no"
-
   backend:
     build:
       context: ./api
@@ -91,13 +59,7 @@
       QUEUE_CONNECTION: ${QUEUE_CONNECTION:-redis}
       CACHE_STORE: ${CACHE_STORE:-redis}
       SESSION_DRIVER: ${SESSION_DRIVER:-redis}
-      FILESYSTEM_DISK: ${FILESYSTEM_DISK:-s3}
-      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minioadmin}
-      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-change_me_minio}
-      AWS_DEFAULT_REGION: ${MINIO_REGION:-us-east-1}
-      AWS_BUCKET: ${MINIO_BUCKET:-storycraft}
-      AWS_ENDPOINT: http://minio:9000
-      AWS_USE_PATH_STYLE_ENDPOINT: "true"
+      FILESYSTEM_DISK: local
       SANCTUM_STATEFUL_DOMAINS: ${SANCTUM_STATEFUL_DOMAINS:-localhost:3000}
       AI_SERVICE_URL: ${AI_SERVICE_URL:-http://ai-service:8001}
       AI_SERVICE_HMAC_SECRET: ${AI_SERVICE_HMAC_SECRET:-replace_with_strong_shared_secret}
@@ -107,11 +69,8 @@
         condition: service_healthy
       redis:
         condition: service_healthy
-      minio:
-        condition: service_healthy
     volumes:
       - backend_storage:/var/www/html/storage
-    # Default serves PHP-FPM; override command to "php artisan queue:work --tries=3" for a worker.
     command: ["php-fpm"]
     healthcheck:
       test: ["CMD-SHELL", "php-fpm-healthcheck || php -r 'exit(0);'"]
@@ -151,6 +110,12 @@
     volumes:
       - backend_storage:/var/www/html/storage
     command: ["php", "artisan", "queue:work", "redis", "--queue=agents,default", "--tries=3"]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(str_contains(file_get_contents('/proc/1/cmdline'), 'queue:work') ? 0 : 1);"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     networks:
       - private
     restart: unless-stopped
@@ -203,7 +168,6 @@
     networks:
       - private
     restart: unless-stopped
-    # No model pull/tag configured. Pull models manually after license verification.
 
 networks:
   private:
@@ -212,6 +176,5 @@ networks:
 volumes:
   postgres_data:
   redis_data:
-  minio_data:
   backend_storage:
   ollama_data:

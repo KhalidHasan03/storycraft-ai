@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\ProjectController;
+use App\Http\Controllers\Api\PromptTemplateController;
 use App\Http\Controllers\Api\ProviderController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\SceneController;
@@ -26,6 +27,7 @@ Route::middleware('throttle:auth')->prefix('auth')->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/prompt-templates', [PromptTemplateController::class, 'index']);
     Route::prefix('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
         Route::get('/me', [AuthController::class, 'me']);

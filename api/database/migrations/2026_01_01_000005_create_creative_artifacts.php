@@ -26,10 +26,12 @@ return new class extends Migration
             $table->foreign('workspace_id')->references('id')->on('workspaces')->cascadeOnDelete();
             $table->foreign('project_id')->references('id')->on('projects')->cascadeOnDelete();
             $table->foreign('source_run_id')->references('id')->on('agent_runs')->nullOnDelete();
-            $table->foreign('parent_version_id')->references('id')->on('creative_briefs')->nullOnDelete();
             $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
             $table->foreign('approved_by')->references('id')->on('users')->nullOnDelete();
             $table->unique(['project_id', 'version']);
+        });
+        Schema::table('creative_briefs', function (Blueprint $table) {
+            $table->foreign('parent_version_id')->references('id')->on('creative_briefs')->nullOnDelete();
         });
         S::finalizeEnum('creative_briefs', 'status', 'artifact_status', 'draft');
 
@@ -56,10 +58,16 @@ return new class extends Migration
             $table->foreign('workspace_id')->references('id')->on('workspaces')->cascadeOnDelete();
             $table->foreign('project_id')->references('id')->on('projects')->cascadeOnDelete();
             $table->foreign('source_run_id')->references('id')->on('agent_runs')->nullOnDelete();
-            $table->foreign('parent_version_id')->references('id')->on('story_versions')->nullOnDelete();
             $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
             $table->foreign('approved_by')->references('id')->on('users')->nullOnDelete();
             $table->unique(['project_id', 'version']);
+        });
+        Schema::table('story_versions', function (Blueprint $table) {
+            // PostgreSQL requires an explicit single-column unique key for this reference.
+            $table->unique('id');
+        });
+        Schema::table('story_versions', function (Blueprint $table) {
+            $table->foreign('parent_version_id')->references('id')->on('story_versions')->nullOnDelete();
         });
         S::finalizeEnum('story_versions', 'status', 'artifact_status', 'draft');
 
@@ -83,10 +91,12 @@ return new class extends Migration
             $table->foreign('workspace_id')->references('id')->on('workspaces')->cascadeOnDelete();
             $table->foreign('project_id')->references('id')->on('projects')->cascadeOnDelete();
             $table->foreign('source_run_id')->references('id')->on('agent_runs')->nullOnDelete();
-            $table->foreign('parent_version_id')->references('id')->on('script_versions')->nullOnDelete();
             $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
             $table->foreign('approved_by')->references('id')->on('users')->nullOnDelete();
             $table->unique(['project_id', 'version']);
+        });
+        Schema::table('script_versions', function (Blueprint $table) {
+            $table->foreign('parent_version_id')->references('id')->on('script_versions')->nullOnDelete();
         });
         S::finalizeEnum('script_versions', 'status', 'artifact_status', 'draft');
         S::finalizeEnum('script_versions', 'language_mode', 'language_mode', 'bn');
@@ -125,10 +135,12 @@ return new class extends Migration
             $table->foreign('project_id')->references('id')->on('projects')->cascadeOnDelete();
             $table->foreign('character_id')->references('id')->on('characters')->cascadeOnDelete();
             $table->foreign('source_run_id')->references('id')->on('agent_runs')->nullOnDelete();
-            $table->foreign('parent_version_id')->references('id')->on('character_versions')->nullOnDelete();
             $table->foreign('created_by')->references('id')->on('users')->nullOnDelete();
             $table->foreign('approved_by')->references('id')->on('users')->nullOnDelete();
             $table->unique(['character_id', 'version']);
+        });
+        Schema::table('character_versions', function (Blueprint $table) {
+            $table->foreign('parent_version_id')->references('id')->on('character_versions')->nullOnDelete();
         });
         S::finalizeEnum('character_versions', 'status', 'artifact_status', 'draft');
 

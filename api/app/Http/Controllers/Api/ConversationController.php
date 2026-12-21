@@ -18,6 +18,9 @@ class ConversationController extends Controller
         $conversations = Conversation::query()
             ->where('workspace_id', $project->workspace_id)
             ->where('project_id', $project->id)
+            ->orderByDesc('last_message_at')
+            ->orderByDesc('updated_at')
+            ->orderByDesc('id')
             ->cursorPaginate($this->limit($request));
 
         return $this->paginated($conversations);
